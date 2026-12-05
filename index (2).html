@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Daily News — a student digital newsroom demonstration website.">
+  <title>The Daily News | News That Matters</title>
+  <style>
+    :root {
+      --navy: #102747;
+      --navy-deep: #0a1b31;
+      --blue: #24558a;
+      --ink: #172435;
+      --muted: #687789;
+      --paper: #ffffff;
+      --page: #f1f4f7;
+      --line: #e1e7ee;
+      --accent: #e7b64b;
+      --shadow: 0 10px 28px rgba(16, 39, 71, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .top-strip {
+      background: var(--navy-deep);
+      color: #dce6f2;
+      font-size: .78rem;
+      letter-spacing: .04em;
+      padding: 7px 5%;
+      text-align: center;
+    }
+    .masthead {
+      background: var(--paper);
+      padding: 25px 5% 20px;
+      text-align: center;
+    }
+    .brand {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: .055em;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: .92rem;
+      letter-spacing: .12em;
+      margin: 8px 0 0;
+    }
+    .nav-wrap {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: auto;
+    }
+    nav a {
+      color: #fff;
+      display: block;
+      font-size: .9rem;
+      font-weight: 700;
+      padding: 14px 20px;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+    nav a:hover, nav a:focus-visible {
+      background: #1d416c;
+      color: var(--accent);
+      outline: none;
+    }
+    .container {
+      width: min(1180px, 90%);
+      margin: 32px auto 54px;
+    }
+    .demo-note {
+      background: #fff8e8;
+      border: 1px solid #f0d99f;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      color: #654b16;
+      font-size: .88rem;
+      margin-bottom: 25px;
+      padding: 11px 15px;
+    }
+    .section-heading {
+      align-items: center;
+      border-bottom: 2px solid var(--navy);
+      display: flex;
+      justify-content: space-between;
+      margin: 0 0 19px;
+      padding-bottom: 9px;
+    }
+    .section-heading h2 {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      margin: 0;
+    }
+    .section-heading span {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .lead-layout {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, .85fr);
+      margin-bottom: 42px;
+    }
+    .featured {
+      background: var(--paper);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .featured img {
+      display: block;
+      height: 350px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .featured-content { padding: 24px 26px 27px; }
+    .category {
+      color: var(--blue);
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .featured h2 {
+      color: var(--navy-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+    .featured p { color: #536274; margin: 0 0 15px; }
+    .meta {
+      color: var(--muted);
+      font-size: .78rem;
+      margin: 12px 0;
+    }
+    .read-link {
+      color: var(--blue);
+      display: inline-block;
+      font-size: .88rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .read-link:hover { color: #b27b12; text-decoration: underline; }
+    .sidebar {
+      align-self: start;
+      background: var(--paper);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 21px;
+    }
+    .sidebar h3 {
+      border-bottom: 2px solid var(--accent);
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      margin: 0 0 8px;
+      padding-bottom: 10px;
+    }
+    .trend {
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .trend:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .trend small {
+      color: var(--blue);
+      display: block;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .trend a {
+      color: var(--ink);
+      font-size: .94rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+    .trend a:hover { color: var(--blue); }
+    .news-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .news-card {
+      background: var(--paper);
+      border: 1px solid #e8edf2;
+      border-radius: 11px;
+      box-shadow: 0 5px 18px rgba(16,39,71,.045);
+      min-width: 0;
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .news-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+    .news-card img {
+      display: block;
+      height: 190px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .card-content { padding: 18px 19px 20px; }
+    .news-card h3 {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      line-height: 1.3;
+      margin: 0 0 9px;
+    }
+    .news-card p {
+      color: #5d6b7a;
+      font-size: .9rem;
+      margin: 0 0 12px;
+    }
+    .news-card .meta { margin: 0 0 12px; }
+    .footer {
+      background: var(--navy-deep);
+      color: #d8e2ed;
+      padding: 34px 5% 20px;
+    }
+    .footer-inner {
+      align-items: start;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      justify-content: space-between;
+      margin: auto;
+      max-width: 1180px;
+    }
+    .footer h2 {
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      margin: 0 0 7px;
+    }
+    .footer p { color: #b8c6d5; font-size: .88rem; margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 17px; }
+    .footer-links a {
+      color: #e2eaf3;
+      font-size: .88rem;
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: #aebdcd;
+      font-size: .78rem;
+      margin: 25px auto 0;
+      max-width: 1180px;
+      padding-top: 15px;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .lead-layout { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .featured img { height: 310px; }
+    }
+    @media (max-width: 600px) {
+      .masthead { padding: 21px 4% 17px; }
+      .tagline { font-size: .75rem; letter-spacing: .07em; }
+      nav a { flex: 1 1 33.333%; font-size: .82rem; padding: 11px 5px; text-align: center; }
+      .container { margin-top: 22px; width: 92%; }
+      .news-grid { grid-template-columns: 1fr; }
+      .featured img { height: 225px; }
+      .featured-content { padding: 19px; }
+      .section-heading h2 { font-size: 1.4rem; }
+      .section-heading span { font-size: .65rem; }
+      .news-card img { height: 210px; }
+    }
+
+    .article-view { display: none; }
+    .article-view.is-active { display: block; animation: articleFade .28s ease both; }
+    .news-home.is-hidden { display: none; }
+    @keyframes articleFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .article-shell {
+      background: var(--paper);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      margin: 30px auto 48px;
+      max-width: 940px;
+      overflow: hidden;
+    }
+    .article-hero { height: clamp(230px, 42vw, 440px); width: 100%; object-fit: cover; display: block; }
+    .article-content { padding: clamp(22px, 5vw, 48px); }
+    .article-content h1 {
+      color: var(--navy-deep);
+      font: 800 clamp(1.8rem, 4vw, 2.8rem)/1.17 Georgia, "Times New Roman", serif;
+      margin: 4px 0 14px;
+    }
+    .article-byline {
+      border-bottom: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: .84rem;
+      margin: 18px 0 25px;
+      padding: 12px 0;
+    }
+    .article-body { color: #354457; font: 1.04rem/1.9 Georgia, "Times New Roman", serif; }
+    .article-body h2 { color: var(--navy); font: 700 1.35rem/1.3 Arial, sans-serif; margin: 26px 0 8px; }
+    .article-body p { margin: 0 0 17px; }
+    .article-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .action-button {
+      background: var(--navy); border: 0; border-radius: 6px; color: white;
+      cursor: pointer; display: inline-block; font: 700 .9rem Arial, sans-serif;
+      padding: 12px 17px; text-decoration: none; transition: background .2s, transform .2s;
+    }
+    .action-button:hover { background: var(--blue); transform: translateY(-2px); }
+    .action-button.secondary { background: #e9eef4; color: var(--navy); }
+    .action-button.secondary:hover { background: #dce5ef; }
+    .related-section { border-top: 1px solid var(--line); margin-top: 35px; padding-top: 24px; }
+    .related-section h2 { color: var(--navy); font: 700 1.4rem Georgia, serif; margin: 0 0 15px; }
+    .related-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .related-link {
+      background: #f5f7fa; border: 1px solid var(--line); border-radius: 8px;
+      color: var(--navy); display: block; font-weight: 700; padding: 14px;
+      text-decoration: none; transition: border-color .2s, transform .2s;
+    }
+    .related-link:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .back-top {
+      background: var(--navy); border: 0; border-radius: 50%; bottom: 20px;
+      box-shadow: var(--shadow); color: white; cursor: pointer; display: none;
+      font-size: 1.25rem; height: 46px; position: fixed; right: 20px; width: 46px; z-index: 20;
+    }
+    .back-top.visible { display: block; }
+    .back-top:hover { background: var(--blue); }
+    @media (max-width: 600px) {
+      .related-grid { grid-template-columns: 1fr; }
+      .article-body { font-size: 1rem; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="top-strip">INDEPENDENT STUDENT NEWSROOM • DEMONSTRATION EDITION</div>
+
+  <header class="masthead" id="home">
+    <h1 class="brand">THE DAILY NEWS</h1>
+    <p class="tagline">News That Matters. Stories That Connect.</p>
+  </header>
+
+  <div class="nav-wrap">
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#national">National</a>
+      <a href="#world">World</a>
+      <a href="#entertainment">Entertainment</a>
+      <a href="#sports">Sports</a>
+      <a href="#technology">Technology</a>
+      <a href="#education">Education</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <div class="news-home" id="news-home">
+    <p class="demo-note"><strong>Project note:</strong> The headlines and summaries below are illustrative sample copy, not verified current news. Replace them with fact-checked reports, dates and source links before publishing.</p>
+
+    <section class="lead-layout" aria-label="Featured news and trending stories">
+      <article class="featured" id="national">
+        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1400&q=85"
+             alt="Historic Indian monument and city skyline">
+        <div class="featured-content">
+          <span class="category">National • Special Report</span>
+          <h2>Building a Greener Future: Cities Put Sustainable Development in Focus</h2>
+          <p>Urban communities are exploring cleaner public transport, better waste management and greener public spaces. This sample feature looks at how coordinated planning can make growing cities healthier and more resilient.</p>
+          <div class="meta">Demo feature · 4 December 2026 · 09:00 AM</div>
+          <a class="read-link" href="#article-national">Read Full Story →</a>
+        </div>
+      </article>
+
+      <aside class="sidebar" aria-labelledby="trending-title">
+        <h3 id="trending-title">Trending Now</h3>
+        <div class="trend">
+          <small>World</small>
+          <a href="#world">Global climate cooperation remains in the spotlight</a>
+        </div>
+        <div class="trend">
+          <small>Technology</small>
+          <a href="#technology">Researchers explore the next generation of clean energy storage</a>
+        </div>
+        <div class="trend">
+          <small>Sports</small>
+          <a href="#sports">Young athletes bring fresh energy to national competitions</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="top-stories">
+      <div class="section-heading">
+        <h2>Today's Top Stories</h2>
+        <span>Six sample reports</span>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card" id="national-story">
+          <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=80"
+               alt="Busy city street in India">
+          <div class="card-content">
+            <span class="category">National News</span>
+            <h3>Indian Cities Look Towards Smarter Public Services</h3>
+            <p>City planners are examining digital services and improved public transport to make everyday life more convenient. The sample report highlights why inclusive planning matters.</p>
+            <div class="meta">4 December 2026 · 08:30 AM</div>
+            <a class="read-link" href="#article-national">Read More →</a>
+          </div>
+        </article>
+
+        <article class="news-card" id="world">
+          <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80"
+               alt="International flags outside a government building"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80';">
+          <div class="card-content">
+            <span class="category">International News</span>
+            <h3>Countries Renew Focus on Global Climate Cooperation</h3>
+            <p>Governments and community groups continue to discuss ways to reduce emissions and prepare for extreme weather. This explainer-style sample story outlines the importance of international collaboration.</p>
+            <div class="meta">4 December 2026 · 08:00 AM</div>
+            <a class="read-link" href="#article-world">Read More →</a>
+          </div>
+        </article>
+
+        <article class="news-card" id="technology">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+               alt="Electronic circuit board representing technology innovation">
+          <div class="card-content">
+            <span class="category">Technology</span>
+            <h3>New Research Brings Clean Energy Storage into Focus</h3>
+            <p>Scientists are studying improved battery materials that could support more reliable renewable energy systems. The sample report explains how storage technology can help balance electricity supply.</p>
+            <div class="meta">4 December 2026 · 07:45 AM</div>
+            <a class="read-link" href="#article-technology">Read More →</a>
+          </div>
+        </article>
+
+        <article class="news-card" id="entertainment">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80"
+               alt="Rows of seats inside a cinema hall">
+          <div class="card-content">
+            <span class="category">Entertainment</span>
+            <h3>Independent Films Find New Audiences on Digital Platforms</h3>
+            <p>Online releases are creating more opportunities for smaller productions to reach viewers. This sample entertainment feature considers how viewing habits are changing the film industry.</p>
+            <div class="meta">3 December 2026 · 06:20 PM</div>
+            <a class="read-link" href="#article-entertainment">Read More →</a>
+          </div>
+        </article>
+
+        <article class="news-card" id="sports">
+          <img src="https://images.unsplash.com/photo-1468044704160-7d3d4f9a5a1f?auto=format&fit=crop&w=900&q=80"
+               alt="Athletics track in a sports stadium">
+          <div class="card-content">
+            <span class="category">Sports</span>
+            <h3>Grassroots Sports Programmes Encourage Young Talent</h3>
+            <p>Local competitions give emerging athletes a chance to develop skills and gain experience. The sample report looks at the role of coaching, facilities and community support.</p>
+            <div class="meta">3 December 2026 · 04:15 PM</div>
+            <a class="read-link" href="#article-sports">Read More →</a>
+          </div>
+        </article>
+
+        <article class="news-card" id="education">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80"
+               alt="Students learning together in a classroom">
+          <div class="card-content">
+            <span class="category">Education</span>
+            <h3>Digital Learning Skills Gain Importance in Classrooms</h3>
+            <p>Schools and colleges are placing greater emphasis on digital literacy, media awareness and responsible online research. This sample education story considers how these skills support learning.</p>
+            <div class="meta">3 December 2026 · 11:10 AM</div>
+            <a class="read-link" href="#article-education">Read More →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    </div>
+    <section class="article-view" id="article-view" aria-live="polite" aria-label="Full news article">
+      <div class="article-shell" id="article-shell"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="footer-inner">
+      <div>
+        <h2>The Daily Desk</h2>
+        <p>A student digital newsroom project focused on clear, responsible storytelling.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About Us</a>
+        <a href="mailto:editor@thedailynews.example">Contact</a>
+        <a href="#privacy">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="copyright" id="privacy">Copyright © 2026 The Daily Desk. Student demonstration website.</div>
+  </footer>
+
+  <button class="back-top" id="back-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+  <script>
+    // These are illustrative student-project articles, not verified breaking-news reports.
+    const articles = {
+      national: {
+        category: "National News",
+        title: "Indian Cities Look Towards Smarter Public Services",
+        date: "4 December 2026",
+        time: "08:30 AM",
+        image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1400&q=85",
+        alt: "Busy city street in India",
+        author: "The Daily Desk – National Correspondent",
+        intro: "Cities across India are examining how better planning and accessible digital services can improve everyday public life. From transport information to online civic services, the idea of a smarter city is increasingly connected with the needs of its residents.",
+        sections: [
+          ["Making civic services easier to access", "Digital platforms can help residents find information about local services, submit requests and follow the progress of civic work. For these systems to be useful, they must be simple to navigate and available in formats that work for people with different levels of digital access. Offline support remains important for residents who cannot rely on internet services."],
+          ["Transport and public spaces", "Reliable public transport is central to a well-functioning city. Clear route information, safe pedestrian areas, accessible stations and connected transport options can make journeys easier. City planning also needs to consider parks, clean public spaces, waste collection and neighbourhood facilities rather than focusing only on technology."],
+          ["Planning with citizens", "Residents, local organisations and municipal teams all have a role in identifying problems and evaluating solutions. Public feedback can help authorities understand which improvements are most urgent and whether new services are reaching the people who need them."]
+        ],
+        conclusion: "Smarter public services are not defined by technology alone. Their success depends on inclusive planning, transparent administration and practical improvements that make urban life safer, cleaner and more convenient."
+      },
+      world: {
+        category: "International News",
+        title: "Countries Renew Focus on Global Climate Cooperation",
+        date: "4 December 2026",
+        time: "08:00 AM",
+        image: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1400&q=85",
+        alt: "International flags outside a government building",
+        author: "The Daily Desk – World Desk",
+        intro: "Climate change crosses national borders, making cooperation between countries an important part of the global response. Governments, researchers and community organisations continue to discuss ways to reduce pollution and prepare communities for changing weather patterns.",
+        sections: [
+          ["Why international cooperation matters", "Emissions, ocean systems and weather patterns do not stop at national boundaries. Shared research and common goals can help countries compare progress, exchange knowledge and coordinate responses. International discussions also provide a forum for countries to explain their priorities and challenges."],
+          ["Reducing emissions and building resilience", "Countries can pursue cleaner electricity, more efficient transport and improved energy use in buildings and industry. At the same time, communities need practical preparation for floods, heatwaves, droughts and other climate-related risks. Early-warning systems, resilient infrastructure and public information can reduce disruption."],
+          ["The importance of fairness", "Countries have different resources, responsibilities and levels of vulnerability. Climate cooperation therefore involves questions about finance, technology access and support for communities facing the greatest risks. Clear reporting and public accountability help people assess whether commitments are being put into practice."]
+        ],
+        conclusion: "Global climate cooperation is a continuing process rather than a single agreement. Long-term progress depends on measurable action, shared knowledge and policies that protect both people and the environment."
+      },
+      technology: {
+        category: "Technology News",
+        title: "New Research Brings Clean Energy Storage into Focus",
+        date: "4 December 2026",
+        time: "07:45 AM",
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85",
+        alt: "Electronic circuit board representing technology innovation",
+        author: "The Daily Desk – Technology Correspondent",
+        intro: "Renewable energy sources such as solar and wind do not produce electricity at exactly the same rate throughout the day. Energy storage is one way researchers and engineers are working to make clean electricity more dependable when generation and demand do not match.",
+        sections: [
+          ["Why storage is important", "Solar panels generate most strongly in daylight, while electricity demand can rise at other times. Storage systems can hold energy when supply is available and release it when needed. This can help support homes, businesses and larger electricity networks."],
+          ["Research into improved batteries", "Researchers are investigating materials, battery designs and manufacturing methods that may improve performance, durability and affordability. A useful energy-storage system must be assessed for more than its capacity: safety, the availability of materials, recycling and performance over many charging cycles also matter."],
+          ["Connecting innovation with everyday use", "New technology must move beyond laboratory testing before it can have a broad impact. Engineers, energy providers, regulators and communities need to consider installation, maintenance, cost and safe disposal. Different locations may require different storage solutions depending on their energy needs."]
+        ],
+        conclusion: "Better energy storage could strengthen renewable electricity systems, but progress will depend on responsible research, reliable testing and practical deployment. The wider goal is an energy network that is cleaner as well as dependable."
+      },
+      entertainment: {
+        category: "Entertainment News",
+        title: "Independent Films Find New Audiences on Digital Platforms",
+        date: "3 December 2026",
+        time: "06:20 PM",
+        image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85",
+        alt: "Rows of seats inside a cinema hall",
+        author: "The Daily Desk – Entertainment Correspondent",
+        intro: "Digital distribution has widened the ways in which audiences discover films. For independent filmmakers, online platforms can provide another route to viewers beyond traditional theatrical releases and established promotional networks.",
+        sections: [
+          ["A wider route to audiences", "Independent films often work with smaller budgets and may have limited access to large cinema chains. Digital releases can help a production reach viewers in different cities and countries, including audiences interested in regional stories and less familiar genres."],
+          ["New opportunities, new challenges", "Online availability does not automatically guarantee that a film will be noticed. Filmmakers still need effective promotion, clear information and strong audience engagement. Platform selection, licensing terms and revenue arrangements can also influence whether a release is sustainable."],
+          ["The continuing role of cinemas", "The growth of digital viewing does not remove the value of the cinema experience. Large screens, shared audience reactions and community screenings remain important for many films. A mixed approach can allow creators to use festivals, theatres and digital services in ways that suit each project."]
+        ],
+        conclusion: "Digital platforms have expanded the possibilities for independent cinema, while also creating new questions about visibility and fair returns. A diverse film culture benefits when audiences can discover stories through multiple channels."
+      },
+      sports: {
+        category: "Sports News",
+        title: "Grassroots Sports Programmes Encourage Young Talent",
+        date: "3 December 2026",
+        time: "04:15 PM",
+        image: "https://images.unsplash.com/photo-1468044704160-7d3d4f9a5a1f?auto=format&fit=crop&w=1400&q=85",
+        alt: "Athletics track in a sports stadium",
+        author: "The Daily Desk – Sports Desk",
+        intro: "Community-level sports programmes can give young people an opportunity to learn, participate and develop confidence. Local clubs, schools and public facilities often provide the first organised setting in which aspiring athletes discover a sport.",
+        sections: [
+          ["The value of local competitions", "Neighbourhood tournaments and school events allow participants to practise skills in a supportive environment. They also help young athletes understand teamwork, discipline and respect for opponents. Participation and personal development are important outcomes alongside medals and rankings."],
+          ["Coaching and accessible facilities", "Qualified coaches can help participants learn correct techniques and build a safe training routine. Good facilities, equipment and inclusive scheduling make it easier for more children to take part. Programmes should welcome different abilities and avoid placing unnecessary pressure on young participants."],
+          ["Support beyond the playing field", "Families, teachers, volunteers and local organisations contribute to a positive sporting environment. Encouragement, fair selection processes and attention to education can help young athletes balance sport with other responsibilities. Talent pathways are strongest when they are transparent and supportive."]
+        ],
+        conclusion: "Grassroots sport builds more than future champions. It can strengthen communities, encourage healthy participation and help young people develop skills that remain valuable well beyond competition."
+      },
+      education: {
+        category: "Education News",
+        title: "Digital Learning Skills Gain Importance in Classrooms",
+        date: "3 December 2026",
+        time: "11:10 AM",
+        image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85",
+        alt: "Students learning together in a classroom",
+        author: "The Daily Desk – Education Correspondent",
+        intro: "Digital tools have become a regular part of how many students find information, communicate and complete assignments. Alongside access to devices, learners need the skills to evaluate online material, protect personal information and use technology responsibly.",
+        sections: [
+          ["Learning to assess information", "Search results and social media posts can contain mistakes, misleading claims or incomplete context. Students can strengthen their research by checking who published a source, when it was published, what evidence it provides and whether other reliable sources support the same information."],
+          ["Responsible and safe digital participation", "Digital literacy includes understanding privacy settings, respectful communication, copyright and the lasting nature of online activity. Students should learn to protect personal details, recognise suspicious messages and ask for help when something online makes them uncomfortable."],
+          ["The role of teachers and institutions", "Teachers can model how to compare sources, cite information and use digital tools to support learning rather than replace independent thinking. Schools and colleges also need to consider accessibility, teacher training and alternatives for students with limited connectivity."]
+        ],
+        conclusion: "Digital learning is most effective when technology is combined with critical thinking and responsible habits. These skills help students become more confident learners and informed participants in the digital world."
+      }
+    };
+
+    const homeView = document.getElementById("news-home");
+    const articleView = document.getElementById("article-view");
+    const articleShell = document.getElementById("article-shell");
+    const backTop = document.getElementById("back-top");
+
+    function renderArticle(key) {
+      const article = articles[key];
+      if (!article) return false;
+
+      const sections = article.sections.map(([heading, paragraph]) =>
+        `<h2>${heading}</h2><p>${paragraph}</p>`
+      ).join("");
+
+      const related = Object.entries(articles)
+        .filter(([otherKey]) => otherKey !== key)
+        .slice(0, 2)
+        .map(([otherKey, item]) =>
+          `<a class="related-link" href="#article-${otherKey}"><span class="category">${item.category}</span><br>${item.title} →</a>`
+        ).join("");
+
+      articleShell.innerHTML = `
+        <img class="article-hero" src="${article.image}" alt="${article.alt}">
+        <div class="article-content">
+          <span class="category">${article.category}</span>
+          <h1>${article.title}</h1>
+          <div class="article-byline">
+            <span><strong>By:</strong> ${article.author}</span>
+            <span>${article.date}</span>
+            <span>${article.time}</span>
+          </div>
+          <div class="article-body">
+            <p>${article.intro}</p>
+            ${sections}
+            <h2>Conclusion</h2>
+            <p>${article.conclusion}</p>
+          </div>
+          <div class="article-actions">
+            <a class="action-button" href="#home" id="back-to-news">← Back to News</a>
+            <button class="action-button secondary" type="button" id="share-article">Share Article ↗</button>
+          </div>
+          <section class="related-section">
+            <h2>Related Stories</h2>
+            <div class="related-grid">${related}</div>
+          </section>
+        </div>`;
+
+      homeView.classList.add("is-hidden");
+      articleView.classList.add("is-active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("share-article").addEventListener("click", async () => {
+        const shareData = { title: article.title, text: article.title + " — The Daily News", url: window.location.href };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+          } else if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(window.location.href);
+            alert("Article link copied to clipboard.");
+          } else {
+            window.prompt("Copy this article link:", window.location.href);
+          }
+        } catch (error) {
+          if (error.name !== "AbortError") alert("Sharing is unavailable on this browser. You can copy the page URL from the address bar.");
+        }
+      });
+      return true;
+    }
+
+    function showHome() {
+      articleView.classList.remove("is-active");
+      homeView.classList.remove("is-hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleRoute() {
+      const match = window.location.hash.match(/^#article-(national|world|technology|entertainment|sports|education)$/);
+      if (match) {
+        renderArticle(match[1]);
+      } else {
+        showHome();
+      }
+    }
+
+    window.addEventListener("hashchange", handleRoute);
+    window.addEventListener("DOMContentLoaded", handleRoute);
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("visible", window.scrollY > 350);
+    });
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    handleRoute();
+  </script>
+
+</body>
+</html>
